@@ -1,0 +1,175 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Special+Elite&display=swap');
+
+body {
+    background: linear-gradient(rgba(0, 0, 0, 0.88), rgba(10, 0, 0, 0.93)), 
+                url('https://images.unsplash.com/photo-1509248961158-e54f6934749c?auto=format&fit=crop&w=1200&q=80');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: #b0b0b0;
+    font-family: 'Special Elite', Courier, monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box;
+    overflow-x: hidden;
+    transition: transform 0.05s ease; /* Supports the screen shake glitch */
+}
+
+/* Full screen glitch modifier triggered via JS */
+body.glitch-shake {
+    transform: translate(random(-5px, 5px), random(-5px, 5px)) cubic-bezier(.17,.67,.83,.67);
+    filter: hue-rotate(10deg) saturate(1.5);
+}
+
+.game-container {
+    max-width: 650px;
+    width: 100%;
+    background: rgba(12, 12, 12, 0.95);
+    border: 1px solid #2e0505;
+    padding: 30px;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.95), inset 0 0 30px rgba(0, 0, 0, 0.9);
+    border-radius: 2px;
+    position: relative;
+}
+
+/* Cinematic Professional Horror Title */
+h1 {
+    text-align: center;
+    font-family: 'Cinzel Decorative', serif;
+    font-weight: 700;
+    font-size: 2.2rem;
+    letter-spacing: 6px;
+    margin-top: 0;
+    margin-bottom: 35px;
+    background: linear-gradient(180deg, #ffffff 30%, #8b0000 85%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0px 4px 10px rgba(0, 0, 0, 0.9);
+    position: relative;
+}
+
+/* Classic horror title subtle chromatic aberration */
+h1::before {
+    content: 'ECHOES IN THE SHADOWS';
+    position: absolute;
+    left: 2px;
+    top: 1px;
+    background: transparent;
+    -webkit-background-clip: text;
+    text-shadow: -1px 0 #00ffff;
+    opacity: 0.15;
+    animation: glitchOffset 3s infinite linear alternate-reverse;
+}
+
+.text-box {
+    min-height: 140px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+    padding: 20px;
+    background: rgba(5, 5, 5, 0.98);
+    border: 1px solid #1a1a1a;
+    border-left: 3px solid #500000;
+    box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.8);
+    font-size: 1.05rem;
+}
+
+.tracker-box {
+    margin-bottom: 30px;
+    padding: 15px;
+    background: #070707;
+    text-align: center;
+    font-size: 0.9rem;
+    border: 1px solid #222;
+    border-top: 1px solid #3a0000;
+    letter-spacing: 1px;
+}
+
+.label {
+    color: #555;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+}
+
+#distance-status {
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.status-safe { color: #559955; }
+.status-warn { color: #b86b00; }
+.status-danger { 
+    color: #a00000; 
+    text-shadow: 0 0 4px rgba(160, 0, 0, 0.5);
+    animation: rapidFlicker 0.3s infinite;
+}
+
+.button-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.nav-btn {
+    background: #111111;
+    color: #777777;
+    border: 1px solid #222222;
+    padding: 16px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.nav-btn:hover {
+    background: #1f0202;
+    color: #d1baba;
+    border-color: #5a0000;
+    box-shadow: 0 0 10px rgba(90, 0, 0, 0.4);
+}
+
+.hidden {
+    display: none !important;
+}
+
+.laptop-btn {
+    display: block;
+    text-align: center;
+    background: #041404;
+    color: #22cc22;
+    border: 1px solid #118811;
+    padding: 22px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin-top: 20px;
+    letter-spacing: 3px;
+    box-shadow: 0 0 15px rgba(0, 150, 0, 0.1);
+    animation: terminalPulse 2.5s infinite;
+}
+
+.laptop-btn:hover {
+    background: #082608;
+    color: #fff;
+    box-shadow: 0 0 25px rgba(0, 255, 0, 0.4);
+}
+
+/* Keyframe Animations */
+@keyframes glitchOffset {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(-2px, 1px); filter: blur(0.5px); }
+}
+
+@keyframes rapidFlicker {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+@keyframes terminalPulse {
+    0%, 100% { opacity: 0.9; }
+    50% { opacity: 1; box-shadow: 0 0 20px rgba(0, 200, 0, 0.25); }
+}
